@@ -66,19 +66,137 @@ function box(w,h,d,x,y,z,color,parent=scene){
  return m;
 }
 
-// HANGAR
-box(80,1,80,0,-0.5,0,0x737d84);
+
+// REALISTIC AIRCRAFT MAINTENANCE HANGAR
+
+// MATERIALS
+const concrete = new THREE.MeshStandardMaterial({
+ color:0x777d80,
+ roughness:0.88
+});
+
+const steel = new THREE.MeshStandardMaterial({
+ color:0x46545f,
+ metalness:0.75,
+ roughness:0.4
+});
+
+const wallMaterial = new THREE.MeshStandardMaterial({
+ color:0xb9c2c9,
+ roughness:0.75
+});
+
+const yellowLine = new THREE.MeshStandardMaterial({
+ color:0xf5c400,
+ roughness:0.7
+});
+
+const roofMaterial = new THREE.MeshStandardMaterial({
+ color:0x8e9ba4,
+ metalness:0.35,
+ roughness:0.65
+});
+
+// FLOOR
+const floor = new THREE.Mesh(
+ new THREE.BoxGeometry(80,1,80),
+ concrete
+);
+floor.position.set(0,-0.5,0);
+floor.receiveShadow=true;
+scene.add(floor);
+
+// CONCRETE FLOOR PANELS
+for(let x=-35;x<=35;x+=10){
+ for(let z=-35;z<=35;z+=10){
+  box(9.8,0.025,9.8,x,0.015,z,0x858b8e);
+ }
+}
+
+// WALLS
 box(80,18,1,0,9,-35,0xb6c0c7);
 box(1,18,70,-40,9,0,0xb6c0c7);
 box(1,18,70,40,9,0,0xb6c0c7);
 
+// WALL PANELS
+for(let x=-35;x<=35;x+=5){
+ box(0.12,16,0.12,x,9,-34.4,0x667680);
+}
+
+// FRONT HANGAR DOOR FRAME
+for(const x of [-38,38]){
+ box(2,18,1,x,9,35,0x53616c);
+}
+
+box(76,1,1,0,17.5,35,0x53616c);
+
+// LARGE SLIDING DOOR PANELS
+for(let x=-32;x<=32;x+=8){
+ box(7.5,14,0.35,x,7,34.5,0xaab5bc);
+ box(0.12,14,0.1,x+3.7,7,34.25,0x657580);
+}
+
+// ROOF
+box(80,0.7,80,0,18,0,0x8e9ba4);
+
+// ROOF SUPPORT BEAMS
+for(let z=-32;z<=32;z+=8){
+ box(80,0.35,0.45,0,17.5,z,0x46545f);
+}
+
+// ROOF CROSS SUPPORTS
 for(let x=-35;x<=35;x+=10){
- box(0.6,18,0.6,x,9,-25,0x53616c);
- box(0.6,18,0.6,x,9,25,0x53616c);
+ box(0.4,0.4,70,x,17.1,0,0x53616c);
 }
-for(let x=-30;x<=30;x+=10){
- const lamp=box(0.4,0.2,5,x,16,0,0xfff1c1);
+
+// SIDE SUPPORT COLUMNS
+for(let x of [-38,38]){
+ for(let z=-28;z<=28;z+=14){
+  box(0.8,18,0.8,x,9,z,0x46545f);
+ }
 }
+
+// HANGAR LIGHTS
+const lampMaterial = new THREE.MeshStandardMaterial({
+ color:0xffffff,
+ emissive:0xffedc2,
+ emissiveIntensity:1.5
+});
+
+for(let x=-30;x<=30;x+=15){
+ const lamp = new THREE.Mesh(
+  new THREE.BoxGeometry(5,0.2,1),
+  lampMaterial
+ );
+ lamp.position.set(x,16.8,0);
+ scene.add(lamp);
+ 
+ const light = new THREE.PointLight(0xffedc2,80,35);
+ light.position.set(x,15.8,0);
+ scene.add(light);
+}
+
+// YELLOW SAFETY LINES
+for(let z=-30;z<=30;z+=60){
+ box(0.18,0.035,65,-32,0.04,z,0xf5c400);
+ box(0.18,0.035,65,32,0.04,z,0xf5c400);
+}
+
+// AIRCRAFT PARKING MARKINGS
+box(0.2,0.04,55,-18,0.05,0,0xf5c400);
+box(0.2,0.04,55,18,0.05,0,0xf5c400);
+
+// MAINTENANCE WORK AREA
+box(8,0.04,0.25,27,0.05,10,0xf5c400);
+box(8,0.04,0.25,27,0.05,18,0xf5c400);
+box(0.25,0.04,8,23,0.05,14,0xf5c400);
+box(0.25,0.04,8,31,0.05,14,0xf5c400);
+
+// HANGAR CORNER WARNING STRIPES
+for(let i=0;i<8;i++){
+ box(0.5,0.04,2,-35+i*1.2,0.05,28,0xf5c400);
+}
+
 
 
 // AIRCRAFT - A330-900neo Malaysia Airlines style
