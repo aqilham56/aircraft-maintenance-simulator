@@ -80,44 +80,115 @@ for(let x=-30;x<=30;x+=10){
  const lamp=box(0.4,0.2,5,x,16,0,0xfff1c1);
 }
 
-// AIRCRAFT
-const plane=new THREE.Group();
+
+// AIRCRAFT - A330-900neo Malaysia Airlines style
+const plane = new THREE.Group();
 scene.add(plane);
 
-const body=new THREE.Mesh(
- new THREE.CylinderGeometry(1.5,1.5,24,32),
- mat(0xf2f3f4)
+// MAIN FUSELAGE
+const body = new THREE.Mesh(
+ new THREE.CylinderGeometry(1.65,1.65,29,40),
+ mat(0xf5f5f5)
 );
-body.rotation.z=Math.PI/2;
-body.position.y=5;
+body.rotation.z = Math.PI/2;
+body.position.y = 5;
 plane.add(body);
 
-const nose=new THREE.Mesh(
- new THREE.ConeGeometry(1.5,4,32),
- mat(0xffffff)
+// NOSE
+const nose = new THREE.Mesh(
+ new THREE.ConeGeometry(1.65,5,40),
+ mat(0xf5f5f5)
 );
-nose.rotation.z=-Math.PI/2;
-nose.position.set(14,5,0);
+nose.rotation.z = -Math.PI/2;
+nose.position.set(17,5,0);
 plane.add(nose);
 
-box(3,5,0.4,-10,7,0,0x164b82,plane);
-box(3,0.3,18,-6,5,0,0xffffff,plane);
-box(5,0.3,30,0,4.5,0,0xd9dfe3,plane);
+// REAR FUSELAGE DETAIL
+const rear = new THREE.Mesh(
+ new THREE.CylinderGeometry(1.2,1.65,3,32),
+ mat(0xf5f5f5)
+);
+rear.rotation.z = Math.PI/2;
+rear.position.set(-15,5,0);
+plane.add(rear);
 
-for(const z of [-8,8]){
- const engine=new THREE.Mesh(
-  new THREE.CylinderGeometry(1.1,1.1,4,24),
+// MAIN WINGS
+box(7,0.3,34,0,4.5,0,0xe3e6e8,plane);
+
+// WING TIPS
+box(3,0.2,1,0,4.55,17,0x164b82,plane);
+box(3,0.2,1,0,4.55,-17,0x164b82,plane);
+
+// TAIL FIN
+box(3.5,6,0.5,-14,8,0,0x123f75,plane);
+
+// HORIZONTAL TAIL
+box(4,0.25,12,-14,6,0,0xdfe4e8,plane);
+
+// MALAYSIA AIRLINES STYLE BLUE AND RED STRIPES
+box(22,0.16,0.08,0,4.8,1.62,0x164b82,plane);
+box(22,0.10,0.08,0,4.55,1.64,0xc52d36,plane);
+box(22,0.16,0.08,0,4.8,-1.62,0x164b82,plane);
+box(22,0.10,0.08,0,4.55,-1.64,0xc52d36,plane);
+
+// CABIN WINDOWS
+for(let x=-11;x<=12;x+=1.25){
+ const w1=box(0.38,0.22,0.06,x,5.65,1.63,0x173d5d,plane);
+ const w2=box(0.38,0.22,0.06,x,5.65,-1.63,0x173d5d,plane);
+}
+
+// COCKPIT WINDOWS
+box(1.5,0.5,0.08,13.5,5.9,1.45,0x183b53,plane);
+box(1.5,0.5,0.08,13.5,5.9,-1.45,0x183b53,plane);
+
+// ENGINES
+for(const z of [-9,9]){
+ const engine = new THREE.Mesh(
+  new THREE.CylinderGeometry(1.25,1.35,4.5,32),
   mat(0x59636c)
  );
- engine.rotation.x=Math.PI/2;
- engine.position.set(0,3.2,z);
+ engine.rotation.x = Math.PI/2;
+ engine.position.set(1,3.2,z);
  plane.add(engine);
+
+ const front = new THREE.Mesh(
+  new THREE.TorusGeometry(1.2,0.13,12,32),
+  mat(0xb7c0c7)
+ );
+ front.position.set(1,3.2,z+ (z>0 ? 2.26 : -2.26));
+ front.rotation.x = Math.PI/2;
+ plane.add(front);
 }
 
 // LANDING GEAR
 for(const z of [-2,2]){
- box(0.2,1.5,0.2,0,1.3,z,0x252525,plane);
+ box(0.25,1.5,0.25,0,1.5,z,0x252525,plane);
+ box(1.1,0.25,0.35,0,0.75,z,0x252525,plane);
 }
+
+// MAIN LANDING GEAR WHEELS
+for(const x of [-2,2]){
+ for(const z of [-2.5,2.5]){
+  const wheel = new THREE.Mesh(
+   new THREE.CylinderGeometry(0.45,0.45,0.25,20),
+   mat(0x171717)
+  );
+  wheel.rotation.x = Math.PI/2;
+  wheel.position.set(x,0.45,z);
+  plane.add(wheel);
+ }
+}
+
+// NOSE LANDING GEAR
+box(0.2,1.2,0.2,12,1.1,0,0x252525,plane);
+
+const noseWheel = new THREE.Mesh(
+ new THREE.CylinderGeometry(0.35,0.35,0.2,20),
+ mat(0x171717)
+);
+noseWheel.rotation.x = Math.PI/2;
+noseWheel.position.set(12,0.35,0);
+plane.add(noseWheel);
 
 // TECHNICIAN
 const player=new THREE.Group();
