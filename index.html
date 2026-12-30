@@ -488,7 +488,7 @@ function updateJoystick(e){
  }
 
  joyX=x/max;
- joyY=y/max;
+ joyY=-y/max;
 
  stick.style.transform=`translate(${x}px,${y}px)`;
 }
@@ -565,8 +565,8 @@ function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),0.05);
 
-let x=joyX;
-let z=joyY;
+ let x=joyX;
+ let z=joyY;
 
  if(keys.w||keys.arrowup)z=-1;
  if(keys.s||keys.arrowdown)z=1;
