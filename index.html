@@ -284,7 +284,80 @@ loader.load(
   aircraft.position.x -= center.x;
   aircraft.position.y -= newBounds.min.y;
   aircraft.position.z -= center.z;
+  // A330-900 LANDING GEAR
+const gear = new THREE.Group();
+plane.add(gear);
 
+const width = newBounds.max.x - newBounds.min.x;
+const length = newBounds.max.z - newBounds.min.z;
+const height = newBounds.max.y - newBounds.min.y;
+
+const wheelRadius = height * 0.055;
+const wheelWidth = wheelRadius * 0.65;
+const gearTop = height * 0.22;
+
+const rubber = new THREE.MeshStandardMaterial({
+ color: 0x171717,
+ roughness: 0.9
+});
+
+const metal = new THREE.MeshStandardMaterial({
+ color: 0x777f88,
+ metalness: 0.8,
+ roughness: 0.35
+});
+
+function addWheel(x,y,z){
+ const wheel = new THREE.Mesh(
+  new THREE.CylinderGeometry(
+   wheelRadius,wheelRadius,wheelWidth,24
+  ),
+  rubber
+ );
+ wheel.rotation.z = Math.PI / 2;
+ wheel.position.set(x,y,z);
+ gear.add(wheel);
+}
+
+function addStrut(x1,y1,z1,x2,y2,z2){
+ const start = new THREE.Vector3(x1,y1,z1);
+ const end = new THREE.Vector3(x2,y2,z2);
+ const direction = new THREE.Vector3().subVectors(end,start);
+ const rod = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.09,0.13,direction.length(),12),
+  metal
+ );
+ rod.position.copy(start).add(end).multiplyScalar(0.5);
+ rod.quaternion.setFromUnitVectors(
+  new THREE.Vector3(0,1,0),
+  direction.normalize()
+ );
+ gear.add(rod);
+}
+
+// NOSE LANDING GEAR
+const noseZ = length * 0.36;
+const wheelY = wheelRadius;
+
+addStrut(0,gearTop,noseZ,0,wheelY,noseZ);
+
+addWheel(-wheelWidth*0.7,wheelY,noseZ);
+addWheel(wheelWidth*0.7,wheelY,noseZ);
+
+// MAIN LANDING GEAR
+const mainZ = -length * 0.08;
+const mainX = width * 0.14;
+
+for(const side of [-1,1]){
+ const x = mainX * side;
+
+ addStrut(x,gearTop,mainZ,x,wheelY,mainZ);
+
+ for(const zOffset of [-wheelRadius, wheelRadius]){
+  addWheel(x-wheelWidth*0.7,wheelY,mainZ+zOffset);
+  addWheel(x+wheelWidth*0.7,wheelY,mainZ+zOffset);
+ }
+}
   plane.add(aircraft);
 
   console.log("A330 MODEL LOADED");
