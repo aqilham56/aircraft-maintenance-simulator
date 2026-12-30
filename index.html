@@ -40,6 +40,7 @@ body { margin:0; overflow:hidden; background:#101820; font-family:Arial,sans-ser
   }
 }
 </script>
+ 
 <script type="module">
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -61,11 +62,16 @@ sun.position.set(15,25,10);
 sun.castShadow = true;
 scene.add(sun);
 
- 
+function box(w,h,d,x,y,z,color) {
+ const geometry = new THREE.BoxGeometry(w,h,d);
+ const material = new THREE.MeshStandardMaterial({color});
+ const m = new THREE.Mesh(geometry,material);
+
  m.position.set(x,y,z);
  m.castShadow = true;
  m.receiveShadow = true;
  scene.add(m);
+
  return m;
 }
 
