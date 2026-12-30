@@ -275,6 +275,7 @@ loader.load(
     const scale = 36 / maxSize;
 
     aircraft.scale.setScalar(scale);
+    aircraft.position.set(0, 0, 0);
     aircraft.updateMatrixWorld(true);
 
     // CENTER AIRCRAFT
