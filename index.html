@@ -138,6 +138,7 @@ for(const x of [-4,4]){
 // Simple technician character
 const player=new THREE.Group();
 scene.add(player);
+
 const loader = new GLTFLoader();
 
 loader.load(
@@ -145,10 +146,25 @@ loader.load(
   (gltf) => {
     const character = gltf.scene;
 
-    character.scale.set(1.5, 1.5, 1.5);
+    character.scale.set(1, 1, 1);
     character.position.set(0, 0, 0);
 
+    character.traverse((object) => {
+      if (object.isMesh) {
+        object.visible = true;
+        object.castShadow = true;
+      }
+    });
+
     player.add(character);
+
+    const box = new THREE.Box3().setFromObject(character);
+    const center = box.getCenter(new THREE.Vector3());
+
+    character.position.x -= center.x;
+    character.position.z -= center.z;
+    character.position.y -= box.min.y;
+
     console.log('Character loaded successfully');
   },
   undefined,
