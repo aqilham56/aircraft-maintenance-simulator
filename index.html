@@ -278,8 +278,7 @@ loader.load(
     aircraft.position.set(0, 0, 0);
     aircraft.updateMatrixWorld(true);
 
-    // CENTER AIRCRAFT
-    const newBounds = new THREE.Box3().setFromObject(aircraft);
+   
     const center = newBounds.getCenter(new THREE.Vector3());
 
     aircraft.position.x -= center.x;
