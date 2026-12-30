@@ -276,6 +276,17 @@ loader.load(
 
   aircraft.scale.setScalar(scale);
   aircraft.updateMatrixWorld(true);
+  // CHECK AIRCRAFT MATERIALS
+aircraft.traverse((child) => {
+ if (child.isMesh) {
+  console.log(
+   "PART:",
+   child.name,
+   "MATERIAL:",
+   child.material.name
+  );
+ }
+});
 
   // CENTER AIRCRAFT
   const newBounds = new THREE.Box3().setFromObject(aircraft);
