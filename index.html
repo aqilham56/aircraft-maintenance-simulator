@@ -32,10 +32,17 @@ body { margin:0; overflow:hidden; background:#101820; font-family:Arial,sans-ser
 <div id="message">Welcome to the hangar!</div>
 <div id="game"></div>
 
+ <script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
-
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x9bb6c9);
 scene.fog = new THREE.Fog(0x9bb6c9, 35, 100);
@@ -125,26 +132,26 @@ for(const x of [-4,4]){
 // Simple technician character
 const player=new THREE.Group();
 scene.add(player);
- const loader = new GLTFLoader();
+const loader = new GLTFLoader();
 
 loader.load('./Factory%20worker%20character.glb', (gltf) => {
-    const character = gltf.scene;
+const character = gltf.scene;
 
-    character.scale.set(1.5, 1.5, 1.5);
-    character.position.set(0, 0, 0);
+character.scale.set(1.5, 1.5, 1.5);
+character.position.set(0, 0, 0);
 
-    player.add(character);
+player.add(character);
 });
 
 function part(w,h,d,x,y,z,color){
- const mesh=new THREE.Mesh(
-  new THREE.BoxGeometry(w,h,d),
-  new THREE.MeshStandardMaterial({color})
- );
- mesh.position.set(x,y,z);
- mesh.castShadow=true;
- player.add(mesh);
- return mesh;
+const mesh=new THREE.Mesh(
+new THREE.BoxGeometry(w,h,d),
+new THREE.MeshStandardMaterial({color})
+);
+mesh.position.set(x,y,z);
+mesh.castShadow=true;
+player.add(mesh);
+return mesh;
 }
 
 player.position.set(0,0,15);
