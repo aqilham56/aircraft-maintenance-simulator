@@ -565,9 +565,8 @@ function animate(){
  requestAnimationFrame(animate);
  const dt=Math.min(clock.getDelta(),0.05);
 
- let x=joyX;
- let z=joyY;
-
+ let x=-joyX;
+let z=-joyY;
  if(keys.w||keys.arrowup)z=-1;
  if(keys.s||keys.arrowdown)z=1;
  if(keys.a||keys.arrowleft)x=-1;
