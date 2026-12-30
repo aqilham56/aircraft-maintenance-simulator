@@ -306,29 +306,12 @@ box(24,0.09,0.07,0,4.58,1.66,0xc52d36,plane);
 box(24,0.13,0.07,0,4.8,-1.64,0x164b82,plane);
 box(24,0.09,0.07,0,4.58,-1.66,0xc52d36,plane);
 
-// MAIN TAPERED WINGS
-function makeWing(side){
- const shape = new THREE.Shape();
- shape.moveTo(2,side*2);
- shape.lineTo(8,side*18);
- shape.lineTo(4,side*18);
- shape.lineTo(-5,side*2);
- shape.close();
+// MAIN WINGS - SIMPLE TEST
+box(7,0.3,34,0,4.5,0,0xe2e6e9,plane);
 
- const geometry = new THREE.ExtrudeGeometry(shape,{
-  depth:0.28,
-  bevelEnabled:false
- });
-
- geometry.rotateX(Math.PI/2);
-
- const wing = new THREE.Mesh(geometry,mat(0xe2e6e9));
- wing.position.y=4.65;
- plane.add(wing);
-}
-
-makeWing(1);
-makeWing(-1);
+// WINGTIPS
+box(0.5,2.2,0.35,5,5.6,17.5,0x164b82,plane);
+box(0.5,2.2,0.35,5,5.6,-17.5,0x164b82,plane);
 
 // WING FLAPS
 box(5,0.12,11,-1,4.48,9,0xb7c0c7,plane);
