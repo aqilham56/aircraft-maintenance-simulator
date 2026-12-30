@@ -578,7 +578,7 @@ let z=-joyY;
  if(moving){
   const length=Math.hypot(x,z);
   x/=length;z/=length;
-  const speed = 8 * dt;
+  const speed = 12 * dt;
 
 const nextX = player.position.x + x * speed;
 const nextZ = player.position.z + z * speed;
@@ -610,7 +610,7 @@ cameraPosition.set(
  target.z + Math.cos(cameraYaw) * horizontal
 );
 
-camera.position.lerp(cameraPosition, 0.12);
+camera.position.lerp(cameraPosition, 0.08);
 camera.lookAt(target);
 
  renderer.render(scene,camera);
