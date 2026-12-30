@@ -266,8 +266,24 @@ loader.load(
  function(gltf){
   const aircraft = gltf.scene;
 
-  aircraft.scale.set(0.01,0.01,0.01);
-aircraft.position.set(0,0,0);
+  // DETECT MODEL SIZE
+  const bounds = new THREE.Box3().setFromObject(aircraft);
+  const size = bounds.getSize(new THREE.Vector3());
+
+  // AUTO SCALE
+  const maxSize = Math.max(size.x,size.y,size.z);
+  const scale = 36 / maxSize;
+
+  aircraft.scale.setScalar(scale);
+  aircraft.updateMatrixWorld(true);
+
+  // CENTER AIRCRAFT
+  const newBounds = new THREE.Box3().setFromObject(aircraft);
+  const center = newBounds.getCenter(new THREE.Vector3());
+
+  aircraft.position.x -= center.x;
+  aircraft.position.y -= newBounds.min.y;
+  aircraft.position.z -= center.z;
 
   plane.add(aircraft);
 
