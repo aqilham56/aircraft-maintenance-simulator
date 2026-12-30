@@ -254,6 +254,7 @@ for(let i=0;i<8;i++){
   scene.add(cone);
  }
 
+
 // REAL A330-900 MODEL
 const plane = new THREE.Group();
 scene.add(plane);
@@ -275,17 +276,17 @@ loader.load(
     const scale = 36 / maxSize;
 
     aircraft.scale.setScalar(scale);
-    aircraft.position.set(0, 0, 0);
     aircraft.updateMatrixWorld(true);
 
-   
+    // CENTER AIRCRAFT
+    const newBounds = new THREE.Box3().setFromObject(aircraft);
     const center = newBounds.getCenter(new THREE.Vector3());
 
     aircraft.position.x -= center.x;
     aircraft.position.y -= newBounds.min.y;
     aircraft.position.z -= center.z;
 
-    // ADD AIRCRAFT
+    // ADD WHITE AIRCRAFT
     plane.add(aircraft);
 
     console.log("A330 MODEL LOADED");
@@ -297,47 +298,7 @@ loader.load(
     console.error("A330 MODEL ERROR:", error);
   }
 );
-  // CENTER AIRCRAFT
-  const newBounds = new THREE.Box3().setFromObject(aircraft);
-  const center = newBounds.getCenter(new THREE.Vector3());
 
-  aircraft.position.x -= center.x;
-  aircraft.position.y -= newBounds.min.y;
-  aircraft.position.z -= center.z;
-  // MALAYSIA AIRLINES MODERN LIVERY
-const malaysiaBlue = new THREE.MeshStandardMaterial({
-  color: 0x071b45,
-  roughness: 0.65
-});
-
-const malaysiaRed = new THREE.MeshStandardMaterial({
-  color: 0xc8102e,
-  roughness: 0.65
-});
-
-// Find aircraft parts
-aircraft.traverse((child) => {
-  if (!child.isMesh) return;
-
-  const name = child.name.toLowerCase();
-
-  // Dark blue tail parts
-  if (name.includes("tail") || name.includes("fin")) {
-    child.material = malaysiaBlue;
-  }
-});
-  
-  plane.add(aircraft);
-
-  console.log("A330 MODEL LOADED");
- },
-
- undefined,
-
- function(error){
-  console.error("A330 MODEL ERROR:",error);
- }
-);
 
 // TECHNICIAN
 const player=new THREE.Group();
