@@ -44,6 +44,7 @@ scene.fog=new THREE.Fog(0x9eb8c9,65,150);
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,0.1,300);
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth,innerHeight);
+renderer.domElement.style.touchAction = 'none';
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.shadowMap.enabled=true;
 document.getElementById('game').appendChild(renderer.domElement);
@@ -343,6 +344,31 @@ player.position.set(0,0,15);
 
 // MOVEMENT
 const keys={};
+function canMoveTo(px,pz){
+
+ // HANGAR WALL
+ if(px < -37 || px > 37) return false;
+ if(pz < -32 || pz > 32) return false;
+
+ // AIRCRAFT BODY
+ if(px > -15.5 && px < 15.5 && Math.abs(pz) < 2.3){
+  return false;
+ }
+
+ // AIRCRAFT NOSE
+ if(px > 15 && px < 20 && Math.abs(pz) < 1.8){
+  return false;
+ }
+
+ // ENGINE
+ for(const z of [-9,9]){
+  if(Math.hypot(px-1,pz-z) < 2){
+   return false;
+  }
+ }
+
+ return true;
+}
 addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 
@@ -441,8 +467,18 @@ function animate(){
  if(moving){
   const length=Math.hypot(x,z);
   x/=length;z/=length;
-  player.position.x+=x*8*dt;
-  player.position.z+=z*8*dt;
+  const speed = 8 * dt;
+
+const nextX = player.position.x + x * speed;
+const nextZ = player.position.z + z * speed;
+
+if(canMoveTo(nextX,player.position.z)){
+ player.position.x = nextX;
+}
+
+if(canMoveTo(player.position.x,nextZ)){
+ player.position.z = nextZ;
+}
   player.rotation.y=Math.atan2(x,z);
  }
 
