@@ -264,6 +264,46 @@ document.getElementById('interact').addEventListener('click',()=>{
 const clock=new THREE.Clock();
 const cameraPosition=new THREE.Vector3();
 
+let cameraYaw = 0;
+let cameraPitch = 0.25;
+let cameraDistance = 11;
+
+let draggingCamera = false;
+let lastPointerX = 0;
+let lastPointerY = 0;
+
+renderer.domElement.addEventListener('pointerdown', e => {
+ draggingCamera = true;
+ lastPointerX = e.clientX;
+ lastPointerY = e.clientY;
+ renderer.domElement.setPointerCapture(e.pointerId);
+});
+
+renderer.domElement.addEventListener('pointermove', e => {
+ if(!draggingCamera) return;
+
+ const dx = e.clientX - lastPointerX;
+ const dy = e.clientY - lastPointerY;
+
+ cameraYaw -= dx * 0.006;
+ cameraPitch -= dy * 0.006;
+
+ cameraPitch = THREE.MathUtils.clamp(
+  cameraPitch, -0.2, 1.2
+ );
+
+ lastPointerX = e.clientX;
+ lastPointerY = e.clientY;
+});
+
+renderer.domElement.addEventListener('pointerup', () => {
+ draggingCamera = false;
+});
+
+renderer.domElement.addEventListener('pointercancel', () => {
+ draggingCamera = false;
+});
+
 camera.position.set(0,7,25);
 
 function animate(){
@@ -291,17 +331,22 @@ function animate(){
  player.position.x=THREE.MathUtils.clamp(player.position.x,-30,30);
  player.position.z=THREE.MathUtils.clamp(player.position.z,-30,30);
 
- cameraPosition.set(
-  player.position.x,
-  player.position.y+6,
-  player.position.z+10
- );
- camera.position.lerp(cameraPosition,0.09);
- camera.lookAt(
-  player.position.x,
-  player.position.y+2,
-  player.position.z
- );
+ const target = new THREE.Vector3(
+ player.position.x,
+ player.position.y + 2,
+ player.position.z
+);
+
+const horizontal = cameraDistance * Math.cos(cameraPitch);
+
+cameraPosition.set(
+ target.x + Math.sin(cameraYaw) * horizontal,
+ target.y + cameraDistance * Math.sin(cameraPitch),
+ target.z + Math.cos(cameraYaw) * horizontal
+);
+
+camera.position.lerp(cameraPosition, 0.12);
+camera.lookAt(target);
 
  renderer.render(scene,camera);
 }
