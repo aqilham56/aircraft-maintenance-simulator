@@ -29,13 +29,15 @@ body{margin:0;overflow:hidden;background:#18232c;font-family:Arial,sans-serif}
 <script type="importmap">
 {
  "imports":{
-  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
  }
 }
 </script>
 
 <script type="module">
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x9eb8c9);
@@ -252,152 +254,32 @@ for(let i=0;i<8;i++){
   scene.add(cone);
  }
 
+// REAL A330-900 MODEL
 const plane = new THREE.Group();
 scene.add(plane);
 
-// MATERIALS
-const white = mat(0xf3f4f5);
-const darkBlue = mat(0x123f75);
-const red = mat(0xc52d36);
-const metal = mat(0x9da8b0);
-const black = mat(0x17191c);
-const windowMat = mat(0x18384f);
+const loader = new GLTFLoader();
 
-// MAIN FUSELAGE
-const body = new THREE.Mesh(
- new THREE.CylinderGeometry(1.65,1.65,31,48),
- white
-);
-body.rotation.z = Math.PI/2;
-body.position.set(0,5,0);
-plane.add(body);
+loader.load(
+ 'a330-900.glb',
 
-// NOSE SECTION
-const nose = new THREE.Mesh(
- new THREE.ConeGeometry(1.65,6,48),
- white
-);
-nose.rotation.z = -Math.PI/2;
-nose.position.set(18.3,5,0);
-plane.add(nose);
+ function(gltf){
+  const aircraft = gltf.scene;
 
-// REAR TAPER
-const rear = new THREE.Mesh(
- new THREE.CylinderGeometry(0.75,1.65,3.5,40),
- white
-);
-rear.rotation.z = Math.PI/2;
-rear.position.set(-17.1,5,0);
-plane.add(rear);
+  aircraft.scale.set(1,1,1);
+  aircraft.position.set(0,0,0);
 
-// COCKPIT WINDOWS
-box(1.5,0.48,0.09,14.8,5.85,1.48,0x18384f,plane);
-box(1.5,0.48,0.09,14.8,5.85,-1.48,0x18384f,plane);
+  plane.add(aircraft);
 
-// CABIN WINDOWS
-for(let x=-13;x<=12;x+=1.25){
- box(0.42,0.23,0.07,x,5.65,1.64,0x18384f,plane);
- box(0.42,0.23,0.07,x,5.65,-1.64,0x18384f,plane);
-}
+  console.log("A330 MODEL LOADED");
+ },
 
-// MALAYSIA AIRLINES BODY STRIPES
-box(24,0.13,0.07,0,4.8,1.64,0x164b82,plane);
-box(24,0.09,0.07,0,4.58,1.66,0xc52d36,plane);
-box(24,0.13,0.07,0,4.8,-1.64,0x164b82,plane);
-box(24,0.09,0.07,0,4.58,-1.66,0xc52d36,plane);
+ undefined,
 
-// MAIN WINGS - SIMPLE TEST
-box(7,0.3,34,0,4.5,0,0xe2e6e9,plane);
-
-// WINGTIPS
-box(0.5,2.2,0.35,5,5.6,17.5,0x164b82,plane);
-box(0.5,2.2,0.35,5,5.6,-17.5,0x164b82,plane);
-
-// WING FLAPS
-box(5,0.12,11,-1,4.48,9,0xb7c0c7,plane);
-box(5,0.12,11,-1,4.48,-9,0xb7c0c7,plane);
-
-// WINGTIP SHARKLETS
-box(0.5,2.2,0.35,5,5.6,17.5,0x164b82,plane);
-box(0.5,2.2,0.35,5,5.6,-17.5,0x164b82,plane);
-
-// HORIZONTAL TAIL
-box(4,0.3,11,-15,6,0,0xdfe4e8,plane);
-
-// VERTICAL TAIL FIN
-box(3.5,6.5,0.55,-15,8.1,0,0x123f75,plane);
-
-// TAIL RED DETAIL
-box(1.5,0.12,0.58,-15,10.5,0,0xc52d36,plane);
-
-// ENGINE NACELLES - TWO TRENT 7000 STYLE
-for(const side of [-1,1]){
- const engine = new THREE.Group();
- engine.position.set(1,3.25,side*9);
- plane.add(engine);
-
- const nacelle = new THREE.Mesh(
-  new THREE.CylinderGeometry(1.15,1.3,4.5,40),
-  mat(0x59636c)
- );
- nacelle.rotation.x=Math.PI/2;
- engine.add(nacelle);
-
- // FRONT ENGINE RIM
- const rim = new THREE.Mesh(
-  new THREE.TorusGeometry(1.12,0.14,16,40),
-  metal
- );
- rim.position.z=side*2.26;
- engine.add(rim);
-
- // FAN FRONT
- const fan = new THREE.Mesh(
-  new THREE.CircleGeometry(0.95,32),
-  mat(0x252c33)
- );
- fan.position.z=side*2.28;
- if(side<0) fan.rotation.y=Math.PI;
- engine.add(fan);
-
- // ENGINE CENTER
- const hub = new THREE.Mesh(
-  new THREE.SphereGeometry(0.25,20,20),
-  metal
- );
- hub.position.z=side*2.3;
- engine.add(hub);
-}
-
-// MAIN LANDING GEAR
-for(const side of [-1,1]){
- box(0.3,1.7,0.3,-1,1.5,side*2.5,0x30343a,plane);
-
- for(const x of [-1.8,-0.2]){
-  const wheel = new THREE.Mesh(
-   new THREE.CylinderGeometry(0.48,0.48,0.3,24),
-   black
-  );
-  wheel.rotation.x=Math.PI/2;
-  wheel.position.set(x,0.45,side*2.5);
-  plane.add(wheel);
+ function(error){
+  console.error("A330 MODEL ERROR:",error);
  }
-}
-
-// NOSE LANDING GEAR
-box(0.25,1.2,0.25,13,1.2,0,0x30343a,plane);
-
-const noseWheel = new THREE.Mesh(
- new THREE.CylinderGeometry(0.35,0.35,0.25,24),
- black
 );
-noseWheel.rotation.x=Math.PI/2;
-noseWheel.position.set(13,0.35,0);
-plane.add(noseWheel);
-
-// LANDING GEAR DOORS
-box(1.8,0.12,0.7,-1,1.1,0,0xb7c0c7,plane);
-box(1.2,0.12,0.5,13,1.3,0,0xb7c0c7,plane);
 
 // TECHNICIAN
 const player=new THREE.Group();
