@@ -140,14 +140,22 @@ const player=new THREE.Group();
 scene.add(player);
 const loader = new GLTFLoader();
 
-loader.load('./Factory%20worker%20character.glb', (gltf) => {
-const character = gltf.scene;
+loader.load(
+  './Factory%20worker%20character.glb',
+  (gltf) => {
+    const character = gltf.scene;
 
-character.scale.set(1.5, 1.5, 1.5);
-character.position.set(0, 0, 0);
+    character.scale.set(1.5, 1.5, 1.5);
+    character.position.set(0, 0, 0);
 
-player.add(character);
-});
+    player.add(character);
+    console.log('Character loaded successfully');
+  },
+  undefined,
+  (error) => {
+    console.error('Character failed to load:', error);
+  }
+);
 
 function part(w,h,d,x,y,z,color){
 const mesh=new THREE.Mesh(
