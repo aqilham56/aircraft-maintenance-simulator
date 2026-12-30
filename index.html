@@ -278,7 +278,7 @@ loader.load(
   aircraft.updateMatrixWorld(true);
   // CHECK AIRCRAFT MATERIALS
 aircraft.traverse((child) => {
- if (child.isMesh) {
+  if (!child.isMesh) return;
   console.log(
    "PART:",
    child.name,
