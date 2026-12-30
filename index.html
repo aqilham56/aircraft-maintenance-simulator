@@ -265,6 +265,13 @@ loader.load(
 
  function(gltf){
   const aircraft = gltf.scene;
+  aircraft.traverse((child) => {
+  if (child.isMesh) {
+    console.log("Nama:", child.name);
+    console.log("Material:", child.material.name);
+    console.log("Tekstur:", child.material.map ? "ADA" : "TIADA");
+  }
+});
 
   // DETECT MODEL SIZE
   const bounds = new THREE.Box3().setFromObject(aircraft);
