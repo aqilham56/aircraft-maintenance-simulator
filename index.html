@@ -422,6 +422,7 @@ function canMoveTo(px,pz){
 addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 
+
 let joyX=0,joyY=0,active=false;
 const controls=document.getElementById('controls');
 const stick=document.getElementById('stick');
@@ -429,24 +430,44 @@ const stick=document.getElementById('stick');
 controls.addEventListener('pointerdown',e=>{
  active=true;
  controls.setPointerCapture(e.pointerId);
+ updateJoystick(e);
 });
+
+function updateJoystick(e){
+ const r=controls.getBoundingClientRect();
+
+ let x=e.clientX-(r.left+r.width/2);
+ let y=e.clientY-(r.top+r.height/2);
+
+ const max=35;
+ const length=Math.hypot(x,y);
+
+ if(length>max){
+  x=x/length*max;
+  y=y/length*max;
+ }
+
+ joyX=x/max;
+ joyY=y/max;
+
+ stick.style.transform=`translate(${x}px,${y}px)`;
+}
+
 controls.addEventListener('pointermove',e=>{
  if(!active)return;
- const r=controls.getBoundingClientRect();
- let x=e.clientX-(r.left+60);
- let y=e.clientY-(r.top+60);
- const length=Math.hypot(x,y);
- if(length>35){x=x/length*35;y=y/length*35;}
- joyX=x/35;
- joyY=y/35;
- stick.style.transform=`translate(${x}px,${y}px)`;
+ updateJoystick(e);
 });
+
 function resetJoy(){
- active=false;joyX=0;joyY=0;
- stick.style.transform='translate(0,0)';
+ active=false;
+ joyX=0;
+ joyY=0;
+ stick.style.transform='translate(0px,0px)';
 }
+
 controls.addEventListener('pointerup',resetJoy);
 controls.addEventListener('pointercancel',resetJoy);
+
 
 // INTERACT
 document.getElementById('interact').addEventListener('click',()=>{
