@@ -410,61 +410,163 @@ controls.addEventListener('pointerup',resetJoy);
 controls.addEventListener('pointercancel',resetJoy);
 
 
-// MISSION SYSTEM
+
+// PROFESSIONAL MRO MISSION SYSTEM
+
 let missionStarted = false;
 
-document.getElementById('interact').addEventListener('click',()=>{
+const missionPanel = document.createElement('div');
 
- const message = document.getElementById('message');
+missionPanel.id = 'missionPanel';
 
- if(!missionStarted){
+missionPanel.style.cssText = `
+ position:fixed;
+ inset:0;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ background:rgba(5,12,20,0.58);
+ backdrop-filter:blur(3px);
+ z-index:20;
+ padding:15px;
+ font-family:Arial,sans-serif;
+`;
 
-  message.innerHTML = `
-  <div style="
-  background:#17232f;
-  color:white;
-  padding:15px;
-  border-radius:12px;
-  max-width:350px;
-  margin:auto;
-  text-align:left;
-  border:2px solid #f2b632;
-  ">
+missionPanel.innerHTML = `
+<div style="
+ width:100%;
+ max-width:520px;
+ background:#172635;
+ color:white;
+ border:1px solid #647786;
+ border-radius:12px;
+ box-shadow:0 15px 45px #0009;
+ overflow:hidden;
+">
 
-  <h3 style="color:#f2b632;margin-top:0">
-  MAINTENANCE WORK ORDER
-  </h3>
-
-  <b>WO-001</b><br>
-  Aircraft: Airbus A330-900neo<br>
-  Check: A CHECK<br>
-  Department: Cabin Maintenance<br>
-  Assigned Role: Junior Technician
-
-  <hr>
-
-  <b>TASK CARD 001</b>
-  <p>Cabin Interior Inspection</p>
-
-  <ul>
-  <li>Inspect cabin seats</li>
-  <li>Inspect carpet condition</li>
-  <li>Inspect overhead stowage bins</li>
-  </ul>
-
-  <small>Simulation task only.</small>
+ <div style="
+ background:#24394c;
+ padding:16px;
+ border-bottom:3px solid #f2b632;
+ ">
+  <div style="font-size:11px;color:#b8c9d6;letter-spacing:2px">
+   AIRCRAFT MAINTENANCE OPERATIONS
   </div>
-  `;
+  <h2 style="margin:7px 0 0;font-size:21px">
+   MAINTENANCE WORK ORDER
+  </h2>
+ </div>
 
-  missionStarted = true;
+ <div style="padding:18px">
 
- }else{
+  <div style="display:flex;justify-content:space-between;gap:10px">
+   <div>
+    <div style="color:#aebdca;font-size:11px">WORK ORDER</div>
+    <h2 style="margin:5px 0">WO-001</h2>
+   </div>
+   <div id="missionStatus" style="
+    background:#586675;
+    color:white;
+    padding:8px 12px;
+    border-radius:5px;
+    height:fit-content;
+    font-size:12px;
+    font-weight:bold;
+   ">NEW</div>
+  </div>
 
-  message.textContent = "Mission WO-001 sudah dibuka.";
+  <hr style="border-color:#405362">
 
- }
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:15px">
+   <div>
+    <small style="color:#aebdca">AIRCRAFT</small>
+    <div style="margin-top:5px">Airbus A330-900neo</div>
+   </div>
+   <div>
+    <small style="color:#aebdca">CHECK TYPE</small>
+    <div style="margin-top:5px">A CHECK</div>
+   </div>
+   <div>
+    <small style="color:#aebdca">DEPARTMENT</small>
+    <div style="margin-top:5px">Cabin Maintenance</div>
+   </div>
+   <div>
+    <small style="color:#aebdca">ASSIGNED ROLE</small>
+    <div style="margin-top:5px">Junior Technician</div>
+   </div>
+  </div>
 
+  <hr style="border-color:#405362">
+
+  <div style="color:#f2b632;font-size:12px;font-weight:bold">
+   TASK CARD 001
+  </div>
+  <h3 style="margin:8px 0">Cabin Interior Inspection</h3>
+
+  <div style="font-size:13px;line-height:2">
+   <div>□ Inspect cabin seats</div>
+   <div>□ Inspect carpet condition</div>
+   <div>□ Inspect overhead stowage bins</div>
+  </div>
+
+  <div style="margin-top:16px;color:#aebdca;font-size:11px">
+   MISSION PROGRESS
+  </div>
+  <div style="height:9px;background:#405362;border-radius:8px;margin-top:8px">
+   <div id="missionProgress" style="
+    width:0%;height:100%;background:#f2b632;border-radius:8px;
+   "></div>
+  </div>
+  <div id="progressText" style="font-size:11px;margin-top:6px">
+   0% COMPLETED
+  </div>
+
+  <div style="display:flex;gap:10px;margin-top:20px">
+   <button id="acceptMission" style="
+    flex:1;padding:13px;background:#f2b632;color:#111;
+    border:0;border-radius:6px;font-weight:bold;cursor:pointer;
+   ">ACCEPT MISSION</button>
+
+   <button id="closeMission" style="
+    padding:13px 18px;background:#405362;color:white;
+    border:0;border-radius:6px;cursor:pointer;
+   ">CLOSE</button>
+  </div>
+
+  <div style="font-size:10px;color:#aebdca;margin-top:14px">
+   Training simulation only. Not an approved maintenance procedure.
+  </div>
+ </div>
+</div>
+`;
+
+document.body.appendChild(missionPanel);
+
+// OPEN WORK ORDER
+document.getElementById('interact').addEventListener('click',()=>{
+ missionPanel.style.display='flex';
 });
+
+// ACCEPT MISSION
+document.getElementById('acceptMission').addEventListener('click',()=>{
+ missionStarted=true;
+
+ document.getElementById('missionStatus').textContent='IN PROGRESS';
+ document.getElementById('missionStatus').style.background='#176b50';
+
+ document.getElementById('acceptMission').textContent='MISSION ACCEPTED';
+ document.getElementById('acceptMission').disabled=true;
+ document.getElementById('acceptMission').style.opacity='0.6';
+
+ document.getElementById('missionProgress').style.width='10%';
+ document.getElementById('progressText').textContent='10% COMPLETED';
+});
+
+// CLOSE WORK ORDER
+document.getElementById('closeMission').addEventListener('click',()=>{
+ missionPanel.style.display='none';
+});
+
 
 // CAMERA AND ANIMATION
 const clock=new THREE.Clock();
