@@ -303,6 +303,8 @@ loader.load(
 
 
 // TECHNICIAN
+let mixer;
+
 const player=new THREE.Group();
 scene.add(player);
 
@@ -327,24 +329,32 @@ fbxLoader.load(
     console.log("PETE CHARACTER LOADED");
 
     mixer = new THREE.AnimationMixer(fbx);
+    console.log("PETE BONES:", fbx.getObjectByProperty("type", "SkinnedMesh")?.skeleton.bones.length);
 
-fbxLoader.load(
-  'Walking.fbx',
-  function(anim) {
-    console.log("WALKING CLIPS:", anim.animations.length);
-    console.log("WALKING TRACKS:", anim.animations[0]?.tracks.length);
+    fbxLoader.load(
+      'Walking.fbx',
+      function(anim) {
+        console.log("WALKING CLIPS:", anim.animations.length);
+        console.log("WALKING TRACKS:", anim.animations[0]?.tracks.length);
 
-    const action = mixer.clipAction(anim.animations[0]);
-    action.play();
+        const action = mixer.clipAction(anim.animations[0]);
+        action.play();
 
-    console.log("WALKING ANIMATION LOADED");
+        console.log("WALKING ANIMATION LOADED");
+      },
+      undefined,
+      function(error) {
+        console.error("WALKING LOAD ERROR:", error);
+      }
+    );
   },
   undefined,
   function(error) {
     console.error("WALKING LOAD ERROR:", error);
   }
 );
-  },
+
+},
 
   undefined,
 
@@ -687,6 +697,10 @@ cameraPosition.set(
 camera.position.lerp(cameraPosition, 0.08);
 camera.lookAt(target);
 
+ if (mixer) {
+  mixer.update(clock.getDelta());
+}
+ 
  renderer.render(scene,camera);
 }
 animate();
