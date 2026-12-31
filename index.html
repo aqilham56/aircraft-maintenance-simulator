@@ -325,6 +325,25 @@ fbxLoader.load(
     player.add(fbx);
 
     console.log("PETE CHARACTER LOADED");
+
+    mixer = new THREE.AnimationMixer(fbx);
+
+fbxLoader.load(
+  'Walking.fbx',
+  function(anim) {
+    console.log("WALKING CLIPS:", anim.animations.length);
+    console.log("WALKING TRACKS:", anim.animations[0]?.tracks.length);
+
+    const action = mixer.clipAction(anim.animations[0]);
+    action.play();
+
+    console.log("WALKING ANIMATION LOADED");
+  },
+  undefined,
+  function(error) {
+    console.error("WALKING LOAD ERROR:", error);
+  }
+);
   },
 
   undefined,
