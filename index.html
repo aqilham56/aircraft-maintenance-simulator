@@ -303,6 +303,8 @@ loader.load(
 
 
 // TECHNICIAN
+let mixer;
+
 const player=new THREE.Group();
 scene.add(player);
 
@@ -324,8 +326,24 @@ fbxLoader.load(
 
     player.add(fbx);
 
-    console.log("PETE CHARACTER LOADED");
+   console.log("PETE CHARACTER LOADED");
+   
+   mixer = new THREE.AnimationMixer(fbx);
+
+    fbxLoader.load(
+  'Walking.fbx',
+  function(anim) {
+    const action = mixer.clipAction(anim.animations[0], fbx);
+    action.play();
+    console.log("WALKING ANIMATION LOADED");
   },
+  undefined,
+  function(error) {
+    console.error("WALKING LOAD ERROR:", error);
+  }
+);
+
+},
 
   undefined,
 
@@ -668,6 +686,10 @@ cameraPosition.set(
 camera.position.lerp(cameraPosition, 0.08);
 camera.lookAt(target);
 
+ if (mixer) {
+  mixer.update(clock.getDelta());
+}
+ 
  renderer.render(scene,camera);
 }
 animate();
