@@ -37,6 +37,7 @@ body{margin:0;overflow:hidden;background:#18232c;font-family:Arial,sans-serif}
 
 <script type="module">
 import * as THREE from 'three';
+import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const scene=new THREE.Scene();
@@ -260,6 +261,7 @@ const plane = new THREE.Group();
 scene.add(plane);
 
 const loader = new GLTFLoader();
+const fbxLoader = new FBXLoader();
 
 loader.load(
   'airbus_a330-900_neo.glb',
@@ -303,6 +305,35 @@ loader.load(
 // TECHNICIAN
 const player=new THREE.Group();
 scene.add(player);
+const fbxLoader = new FBXLoader();
+
+fbxLoader.load(
+  'https://github.com/aqilham56/aircraft-maintenance-simulator/releases/download/v1.0/Ch17_nonPBR.fbx',
+
+  function(fbx) {
+    const box = new THREE.Box3().setFromObject(fbx);
+    const size = box.getSize(new THREE.Vector3());
+
+    fbx.scale.setScalar(3.2 / size.y);
+
+    const newBox = new THREE.Box3().setFromObject(fbx);
+    const center = newBox.getCenter(new THREE.Vector3());
+
+    fbx.position.x -= center.x;
+    fbx.position.y -= newBox.min.y;
+    fbx.position.z -= center.z;
+
+    player.add(fbx);
+
+    console.log("PETE CHARACTER LOADED");
+  },
+
+  undefined,
+
+  function(error) {
+    console.error("PETE LOAD ERROR:", error);
+  }
+);
 
 const blue=mat(0x174b82);
 const dark=mat(0x252b30);
