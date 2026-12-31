@@ -329,10 +329,13 @@ fbxLoader.load(
    console.log("PETE CHARACTER LOADED");
    
    mixer = new THREE.AnimationMixer(fbx);
+   console.log("PETE BONES:", fbx.getObjectByProperty("type", "SkinnedMesh")?.skeleton.bones.length);
 
     fbxLoader.load(
   'Walking.fbx',
   function(anim) {
+console.log("WALKING CLIPS:", anim.animations.length);
+console.log("WALKING TRACKS:", anim.animations[0]?.tracks.length);
     const action = mixer.clipAction(anim.animations[0], fbx);
     action.play();
     console.log("WALKING ANIMATION LOADED");
