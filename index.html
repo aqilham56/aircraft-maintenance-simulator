@@ -410,10 +410,60 @@ controls.addEventListener('pointerup',resetJoy);
 controls.addEventListener('pointercancel',resetJoy);
 
 
-// INTERACT
+// MISSION SYSTEM
+let missionStarted = false;
+
 document.getElementById('interact').addEventListener('click',()=>{
- document.getElementById('message').textContent=
- 'Mission 1: Inspect aircraft cabin | Misi 1: Periksa kabin pesawat';
+
+ const message = document.getElementById('message');
+
+ if(!missionStarted){
+
+  message.innerHTML = `
+  <div style="
+  background:#17232f;
+  color:white;
+  padding:15px;
+  border-radius:12px;
+  max-width:350px;
+  margin:auto;
+  text-align:left;
+  border:2px solid #f2b632;
+  ">
+
+  <h3 style="color:#f2b632;margin-top:0">
+  MAINTENANCE WORK ORDER
+  </h3>
+
+  <b>WO-001</b><br>
+  Aircraft: Airbus A330-900neo<br>
+  Check: A CHECK<br>
+  Department: Cabin Maintenance<br>
+  Assigned Role: Junior Technician
+
+  <hr>
+
+  <b>TASK CARD 001</b>
+  <p>Cabin Interior Inspection</p>
+
+  <ul>
+  <li>Inspect cabin seats</li>
+  <li>Inspect carpet condition</li>
+  <li>Inspect overhead stowage bins</li>
+  </ul>
+
+  <small>Simulation task only.</small>
+  </div>
+  `;
+
+  missionStarted = true;
+
+ }else{
+
+  message.textContent = "Mission WO-001 sudah dibuka.";
+
+ }
+
 });
 
 // CAMERA AND ANIMATION
