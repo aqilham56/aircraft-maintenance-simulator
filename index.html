@@ -310,7 +310,6 @@ scene.add(player);
 
 fbxLoader.load(
   'Ch17_nonPBR.fbx',
-
   function(fbx) {
     const box = new THREE.Box3().setFromObject(fbx);
     const size = box.getSize(new THREE.Vector3());
@@ -329,6 +328,7 @@ fbxLoader.load(
     console.log("PETE CHARACTER LOADED");
 
     mixer = new THREE.AnimationMixer(fbx);
+
     console.log("PETE BONES:", fbx.getObjectByProperty("type", "SkinnedMesh")?.skeleton.bones.length);
 
     fbxLoader.load(
@@ -349,15 +349,6 @@ fbxLoader.load(
     );
   },
   undefined,
-  function(error) {
-    console.error("WALKING LOAD ERROR:", error);
-  }
-);
-
-},
-
-  undefined,
-
   function(error) {
     console.error("PETE LOAD ERROR:", error);
   }
